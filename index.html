@@ -165,7 +165,7 @@ section.block{display:flex;flex-direction:column;gap:12px}
 .box{overflow-x:auto}
 .tpl h2{grid-column:1/-1}
 .tpl > p{grid-column:1/-1}
-.box-r{background:var(--code-bg)}.box-r .box-k{color:var(--t-rex)}
+.box-r,.box-py{background:var(--code-bg)}.box-r .box-k,.box-py .box-k{color:var(--t-rex)}
 .box table{background:var(--panel)}
 math{font-size:1.06em}
 math[display="block"]{display:block;overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:6px 0 12px}
@@ -447,7 +447,7 @@ function sectionsHTML(e, isHW){
 
 // ---------- views
 function lectureHTML(e){
-  const pages = {L01:13,L02:14,L03:10,L04:12,L05:12,L06:10,L07:11,L08:10,L09:12,L10:13,L11:12,L12:12,L13:8,L14:12,L15:14,L16:13,L17:12,L18:13,L19:14}[e.id];
+  const pages = {L01:13,L02:14,L03:10,L04:12,L05:12,L06:10,L07:11,L08:10,L09:12,L10:13,L11:12,L12:12,L13:8,L14:12,L15:14,L16:13,L17:12,L18:13,L19:14,L20:12}[e.id];
   const ex = exFor(e.id), hw = hwFor(e.id);
   return headHTML(e, 'Lecture notes', fmtDate(e.date)) +
   `<section class="block"><div class="block-h"><h3>Files</h3></div>

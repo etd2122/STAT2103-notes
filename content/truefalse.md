@@ -149,3 +149,19 @@ Every true/false idea from the Exam 1 practice questions (marked **PE #**), plus
 <li><b class="f">FALSE</b> <span>If $\hat\beta_1 = 0.05$, a 2-unit difference in x doubles the odds.</span><em>Odds double when $e^{0.05d} = 2$, so $d = \log 2/0.05 \approx 13.9$.</em></li>
 </ul>
 
+## Logistic regression: assumptions, deviance and tests
+
+<ul class="tf">
+<li><b class="f">FALSE</b> <span>Logistic regression can model a probability that rises with x and then falls.</span><em>The logistic curve only rises ($\beta_1 > 0$) or only falls ($\beta_1 < 0$) over the whole range of x (L20: driving test vs age).</em></li>
+<li><b class="f">FALSE</b> <span>Logistic regression assumes the error terms are independent and normally distributed.</span><em>There's no error term. It assumes the Y values are independent <b>given x</b>.</em></li>
+<li><b class="t">TRUE</b> <span>Sequential credit card transactions for the same person can violate the independence assumption.</span><em>If the card is stolen, one fraudulent transaction makes the next one likely fraudulent too.</em></li>
+<li><b class="f">FALSE</b> <span>Collinearity is not a problem in logistic regression.</span><em>Exact collinearity: can't fit. Approximate: large uncertainty in the coefficients.</em></li>
+<li><b class="f">FALSE</b> <span>We judge a logistic regression fit by its $R^2$.</span><em>We use the deviance. Smaller deviance = predicted probabilities closer to the observed 0s and 1s.</em></li>
+<li><b class="t">TRUE</b> <span>The null model predicts the same probability for every observation.</span><em>All slopes are 0, so only $\beta_0$ is left.</em></li>
+<li><b class="f">FALSE</b> <span>To compare a reduced and a full model, use the F distribution with the difference in deviances.</span><em>Compare the difference in deviances to a $\chi^2$ distribution with df = df(reduced) − df(full).</em></li>
+<li><b class="t">TRUE</b> <span>In the test against the null model, the $\chi^2$ degrees of freedom equal the number of predictors.</span><em>$(n - 1) - (n - p - 1) = p$.</em></li>
+<li><b class="f">FALSE</b> <span>In R, predict(model, newdata) returns the predicted probability for a glm logistic model.</span><em>It returns the log odds (1.106 at reading = 18). Add type = "response" for the probability (0.751). Python's .predict() gives the probability by default.</em></li>
+<li><b class="f">FALSE</b> <span>If neither word nor math is significant on its own, adding both can't significantly improve the model.</span><em>L20: z-test p-values 0.086 and 0.233, but the joint χ² test gives p = 0.032.</em></li>
+<li><b class="t">TRUE</b> <span>A calibrated model with $\hat p = 0.75$ for some group should see about 75% of that group with Y = 1.</span><em>Roughly, not exactly, because of randomness. Bucket $\hat p$ when x values aren't repeated.</em></li>
+<li><b class="f">FALSE</b> <span>When Python prints 1 - stats.chi2.cdf(...) = 0.0, the p-value is exactly zero.</span><em>It's a rounding limit. stats.chi2.sf gives 1.5e-18; report p < 0.001.</em></li>
+</ul>

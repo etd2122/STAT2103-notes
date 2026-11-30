@@ -68,7 +68,7 @@ def split_front(raw):
 def csv(v): return [x.strip() for x in v.split(",") if x.strip()] if isinstance(v, str) else v
 
 # ---------------------------------------------------------------- notes
-BOX_TITLES = {"template": "Template", "def": "Definition", "formula": "Formula", "example": "Example", "tip": "Tip", "r": "In R"}
+BOX_TITLES = {"template": "Template", "def": "Definition", "formula": "Formula", "example": "Example", "tip": "Tip", "r": "In R", "py": "In Python"}
 
 def notes_body(body, formulas, lec_id):
     lines = body.split("\n"); out = []; i = 0
