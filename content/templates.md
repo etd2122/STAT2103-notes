@@ -168,6 +168,18 @@ The intercept is the expected y for the **baseline** level (with all other predi
 "[Units] with [$\log(2)/\hat\beta_1$] more [x] have predicted odds of [Y = 1 outcome] twice as high."
 :::
 
+:::template Chi-squared test vs the null model
+"The deviance drops from [null deviance] to [model deviance], a difference of [D] on [p] df (p-value [p]). Since [p] < α = [0.05], we reject $H_0: \beta_1 = \dots = \beta_p = 0$: [predictors] are useful for predicting [Y = 1 outcome]."
+:::
+
+:::template Chi-squared test for nested models
+"Adding [extra predictors] lowers the deviance by [D] on [df] df (p-value [p]). Since [p] < α = [0.05], we reject $H_0$: [extra predictor 1], [extra predictor 2], or both significantly improve our ability to predict [Y = 1 outcome], in a model that also accounts for [predictors in the reduced model]."
+:::
+
+:::template Calibration
+"For [units] with [x] = [value], the model predicts a [$\hat p$] probability of [Y = 1 outcome], and [observed %] of those in the data had it: [close, so the model looks calibrated here / far apart, so the model is not calibrated]."
+:::
+
 ## Probability
 
 :::template Expected value and SD of a random variable
