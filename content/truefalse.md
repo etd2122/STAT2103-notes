@@ -165,3 +165,20 @@ Every true/false idea from the Exam 1 practice questions (marked **PE #**), plus
 <li><b class="t">TRUE</b> <span>A calibrated model with $\hat p = 0.75$ for some group should see about 75% of that group with Y = 1.</span><em>Roughly, not exactly, because of randomness. Bucket $\hat p$ when x values aren't repeated.</em></li>
 <li><b class="f">FALSE</b> <span>When Python prints 1 - stats.chi2.cdf(...) = 0.0, the p-value is exactly zero.</span><em>It's a rounding limit. stats.chi2.sf gives 1.5e-18; report p < 0.001.</em></li>
 </ul>
+
+## Time series and autocorrelation
+
+<ul class="tf">
+<li><b class="f">FALSE</b> <span>If the errors are correlated, the least squares estimates of the slope and intercept are biased.</span><em>They're still unbiased (right on average). What breaks is the inference: the usual CIs and tests aren't valid (L21).</em></li>
+<li><b class="t">TRUE</b> <span>Runs of all-positive and all-negative residuals, plotted in data order, suggest positive correlation in the errors.</span><em>Positive errors followed by positive, negative by negative.</em></li>
+<li><b class="f">FALSE</b> <span>A diagonal shape in the plot of residual i vs residual i+1 means the errors are independent.</span><em>Independent → symmetric blob. Diagonal → correlated.</em></li>
+<li><b class="f">FALSE</b> <span>In an AR(1) model, the lag 2 autocorrelation is zero because $Y_{t-2}$ isn't in the model.</span><em>$Y_t$ and $Y_{t-2}$ are linked through $Y_{t-1}$, so the lag 2 autocorrelation is nonzero. It's the lag 2 <b>partial</b> autocorrelation that is ≈ 0.</em></li>
+<li><b class="t">TRUE</b> <span>The lag 0 autocorrelation is always 1.</span><em>It's the correlation of Y with an identical copy of itself.</em></li>
+<li><b class="t">TRUE</b> <span>The lag 1 partial autocorrelation equals the lag 1 autocorrelation.</span><em>There are no values in between to account for.</em></li>
+<li><b class="f">FALSE</b> <span>For an AR(2) model, the regular autocorrelations cut off after lag 2.</span><em>The autocorrelations trail off. The <b>partial</b> autocorrelations cut off after lag 2.</em></li>
+<li><b class="f">FALSE</b> <span>With 52 observations, the lag 1 autocorrelation is computed from 52 pairs.</span><em>Only 51 pairs: $(y_1, y_2), \dots, (y_{51}, y_{52})$. Lag k uses n − k pairs.</em></li>
+<li><b class="f">FALSE</b> <span>Any nonzero sample partial autocorrelation means that lag belongs in the model.</span><em>Sample values are never exactly 0. Only values outside the dashed lines are too big to be random chance.</em></li>
+<li><b class="f">FALSE</b> <span>A forecast two steps ahead is as reliable as a forecast one step ahead.</span><em>It plugs in a predicted value we don't actually know, so there's extra uncertainty; and the past pattern may not continue.</em></li>
+<li><b class="t">TRUE</b> <span>An AR(1) model can be fit with ordinary least squares by regressing $Y_t$ on a lagged column $Y_{t-1}$.</span><em>Eggs: lm(eggprice ~ eggprice_lag1) gives 0.329 + 0.911 × last week's price.</em></li>
+<li><b class="f">FALSE</b> <span>The partial correlogram is the only valid way to choose how many lags to include.</span><em>It's one quick and simple strategy; other procedures exist, as for choosing predictors in regression.</em></li>
+</ul>

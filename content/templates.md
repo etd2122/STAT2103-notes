@@ -180,6 +180,24 @@ The intercept is the expected y for the **baseline** level (with all other predi
 "For [units] with [x] = [value], the model predicts a [$\hat p$] probability of [Y = 1 outcome], and [observed %] of those in the data had it: [close, so the model looks calibrated here / far apart, so the model is not calibrated]."
 :::
 
+## Time series and autoregressive models
+
+:::template AR(1) slope
+"A [1 unit] higher [y] at time t − 1 is associated with a [$\hat\beta_1$] higher predicted [y] at time t." (Eggs: a \$1 higher price last week → \$0.91 higher predicted price this week.)
+:::
+
+:::template Choosing the lags from the correlograms
+"The autocorrelations trail off, and the partial autocorrelations are outside the dashed lines through lag [p] and inside them after, so an AR([p]) model looks appropriate."
+:::
+
+:::template Checking independence of the errors
+"Plotted in order, the residuals [bounce around 0 with no pattern / come in runs of all-positive and all-negative values], and the plot of $\hat e_i$ vs $\hat e_{i+1}$ is a [symmetric blob / diagonal shape], so the errors look [independent / positively correlated]. [If correlated: the slope estimates are still unbiased, but the usual CIs and tests aren't valid.]"
+:::
+
+:::template Forecast
+"With [y] = [value] at the last time point, we forecast [$\hat\beta_0 + \hat\beta_1 \times$ value] for the next one. Plugging that in gives [value 2] for the step after, which is less certain because it treats the first forecast as if it were known."
+:::
+
 ## Probability
 
 :::template Expected value and SD of a random variable
