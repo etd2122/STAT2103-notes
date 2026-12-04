@@ -26,6 +26,7 @@ def protect(text):
     codes = []
     def code_sub(m):
         codes.append(m.group(0)); return f"\x00C{len(codes)-1}\x00"
+    text = re.sub(r"```.*?```", code_sub, text, flags=re.S)  # fenced blocks first, so R's $ isn't read as math
     text = re.sub(r"`[^`\n]+`", code_sub, text)
     def disp(m):
         MATH.append((m.group(1).strip(), True)); return f"@@M{len(MATH)-1}@@"

@@ -18,6 +18,7 @@ takeaways:
 - **Small p-value → reject $H_0$:** at least one of the tested predictors improves prediction of $P(Y = 1)$, **in a model that already includes** the others.
 - **Calibration:** among observations with $\hat p \approx 0.75$, about 75% should have $Y = 1$. Won't match exactly (randomness). With few repeated $x$ values, bucket the $\hat p_i$ (e.g. deciles) and compare each bucket's fraction of $Y = 1$.
 - **R:** `glm(y ~ x, family = "binomial", data = dat)`. `predict()` gives **log odds** by default; add `type = "response"` for probabilities. Python's `.predict()` gives **probabilities** by default.
+- **Reading `summary()`:** each `Estimate` is log odds → exponentiate. `Pr(>|z|)` = two-sided z test of that one coefficient, holding the others. Full self-esteem model: reading $e^{0.0683} = 1.071$ (7.1% higher odds, p = 0.001); word and math not significant alone, but jointly significant by the $\chi^2$ test (p = 0.032).
 ---
 
 :::tip What's in the files
@@ -337,6 +338,29 @@ summary(fullmodel)
 
 The summary already prints both deviances: **Null deviance** (null model) and **Residual deviance** (this model), with their df. Residual df $= n - p - 1 = 2584 - 3 - 1 = 2580$.
 
+### Practice: interpreting every row of this summary (not in the notes)
+
+The professor fit this model but didn't interpret its coefficients. This is the kind of output an exam can hand you, so here is each row in her [L19](#L19) wording. Exponentiate first; every estimate is on the **log odds** scale.
+
+| row | $\hat\beta$ | $e^{\hat\beta}$ | interpretation |
+|---|---|---|---|
+| (Intercept) | $-1.0407$ | — | $\frac{e^{-1.0407}}{1 + e^{-1.0407}} \approx 0.261$: predicted **26%** probability of high self-esteem for someone with reading = word = math = 0 (an extrapolation if no one scores 0 on all three) |
+| reading | $0.0683$ | $1.0707$ | among people with the **same word and math scores**, a person with 1 more reading point has odds of high self-esteem about **1.071 times** as large: about **7.1% higher odds** |
+| word | $0.0167$ | $1.0168$ | among people with the same reading and math scores, 1 more word-recognition point → about **1.7% higher odds** |
+| math | $0.0098$ | $1.0098$ | among people with the same reading and word scores, 1 more arithmetic point → about **1.0% higher odds** |
+
+:::tip Reading's coefficient shrank: why? (not in the notes)
+Alone (model1), reading had $\hat\beta = 0.1116$ (11.8% higher odds per point). With word and math in the model it's $0.0683$ (7.1%). The three test scores are correlated, so part of what reading "explained" alone is now credited to word and math. Same idea as adding predictors in [L15](#L15): a coefficient's meaning depends on what else is held constant.
+:::
+
+:::def Which p-value, and one- or two-sided?
+- The row's `Pr(>|z|)` tests $H_0: \beta_k = 0$ vs $H_a: \beta_k \ne 0$, **two-sided**, holding the other predictors in the model. It's a **z** test, not a t test, so there are no df.
+- **reading:** $z = 3.262$, $p = 0.00111 < 0.05$ → reject; reading is useful **in a model that already has word and math**.
+- **word:** $p = 0.0863 > 0.05$ → fail to reject at α = 0.05 (two-sided).
+- **One-sided** $H_a: \beta_{\text{word}} > 0$: the estimate is positive, matching $H_a$, so halve it: $0.0863/2 = 0.043 < 0.05$ → reject. Halve **only** when the sign of $\hat\beta$ agrees with $H_a$; otherwise the one-sided p-value is $1 - p/2$.
+- To test **several** coefficients at once (word **and** math), don't combine z tests. Use the deviance $\chi^2$ test below.
+:::
+
 Is this model a significant improvement over the original model (only the reading score)? $H_0: \beta_2 = \beta_3 = 0$.
 
 :::r anova(reduced, full, test = "Chisq")
@@ -479,4 +503,5 @@ Same test, same p-value (0.0318) as R's `anova(model1, fullmodel, test = "Chisq"
 8. **Calibration:** $\hat p \approx$ observed fraction of $Y = 1$. Few repeated $x$ values → bucket $\hat p$ into deciles.
 9. **R `predict()` gives log odds** unless `type = "response"`. **Python `.predict()` gives probabilities.**
 10. Python's `1 - stats.chi2.cdf(...)` can print 0.0. Write "p < 0.001," never "p = 0."
+11. **`summary()` rows:** `Estimate` is on the log odds scale, so exponentiate before interpreting. `Pr(>|z|)` is a **two-sided** z test of one coefficient, holding the others. Halve it for a one-sided test only if the estimate's sign matches $H_a$.
 :::

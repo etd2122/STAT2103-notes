@@ -152,8 +152,32 @@ The intercept is the expected y for the **baseline** level (with all other predi
 
 ## Logistic regression
 
-:::template Odds multiplier, one predictor
+:::template Odds multiplier, one predictor (professor's wording, L19 p. 12) ★
+"For [units] whose [x] differ by 1 [unit], we expect their odds of [Y = 1 outcome] to differ by a multiplicative factor of $\exp(\hat\beta_1)$ ≈ [value], approximately a [$|e^{\hat\beta_1} - 1| \times 100$]% difference." Say **higher** odds if $e^{\hat\beta_1} > 1$, **lower** if $e^{\hat\beta_1} < 1$.
+:::
+
+:::template Odds multiplier, one predictor (equivalent)
 "A 1-[unit] difference in [x] is associated with odds of [Y = 1 outcome] that are [$e^{\hat\beta_1}$] times as large, on average: about [$|e^{\hat\beta_1} - 1| \times 100$]% [higher / lower] odds."
+:::
+
+:::template $\hat\beta_1$ on the log odds scale (L19 p. 11)
+"$\hat\beta_1$ = [value] is the expected difference in log odds of [Y = 1 outcome] for a one-unit difference in [x]."
+:::
+
+:::template Negative coefficient
+"For [units] whose [x] differ by 1 [unit], we expect their odds of [Y = 1 outcome] to differ by a factor of $e^{\hat\beta_1}$ ≈ [value < 1]: about [$(1 - e^{\hat\beta_1}) \times 100$]% **lower** odds."
+:::
+
+:::template Intercept (L19 p. 10, 13)
+"If [all x] = 0, we predict a [$\frac{e^{\hat\beta_0}}{1 + e^{\hat\beta_0}} \times 100$]% probability of [Y = 1 outcome]." Note if $x = 0$ is outside the data (extrapolation).
+:::
+
+:::template Predicted probability from R
+"`predict(model, newdata, type = "response")` = [value]: we estimate that [a unit] with [x] = [value] has roughly a [value × 100]% probability of [Y = 1 outcome]." (Without `type = "response"` the number is the log odds.)
+:::
+
+:::template One coefficient's z test (summary row)
+"For [x_k], z = [z] and the two-sided p-value is [p]. Since [p] [< / >] α = [0.05], we [reject / fail to reject] $H_0: \beta_k = 0$: [x_k] [is / is not] a significant predictor of [Y = 1 outcome] in a model that already includes [other predictors]."
 :::
 
 :::template Odds multiplier, multiple predictors

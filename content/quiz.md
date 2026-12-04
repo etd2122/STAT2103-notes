@@ -161,3 +161,105 @@ why: The assumption is about the errors: use a histogram or Q-Q plot of the **re
 ### tf T
 The least squares line's prediction at $X = \bar x$ equals $\bar y$. *(Exam 1 #10)*
 why: The fitted line always passes through $(\bar x, \bar y)$, since $\hat\beta_0 = \bar y - \hat\beta_1 \bar x$.
+
+## Logistic regression · L19–L20
+
+### num
+If $p = 0.8$, what are the odds and the log odds?
+answer: odds $= 0.8/0.2 = 4$ ("4 to 1"); log odds $= \log 4 \approx 1.386$.
+why: Odds $= p/(1-p)$, then take the natural log. $p > 0.5$ always gives positive log odds.
+
+### num
+The odds of an event are 3. What is the probability?
+answer: $p = \frac{3}{1 + 3} = 0.75$.
+why: Invert odds $= p/(1-p)$: $p = \text{odds}/(1 + \text{odds})$. Odds of 3 means 3 successes per 1 failure, so 3 out of 4.
+
+### mc C ★
+HS graduation model: $\log\frac{\hat p}{1-\hat p} = -1 + 0.05x$, $x$ = parents' income in \$1000s. Which is the best interpretation of $\hat\beta_1 = 0.05$?
+- a) Each extra \$1000 raises the probability of graduating by 0.05.
+- b) Each extra \$1000 raises the probability of graduating by 5.1%.
+- c) For kids whose family incomes differ by \$1000, we expect their odds of graduating to differ by a multiplicative factor of $e^{0.05} \approx 1.051$.
+- d) For kids whose family incomes differ by \$1000, we expect their odds of graduating to differ by 0.05.
+why: $\hat\beta_1$ is additive on the **log odds**; on the **odds** it's the factor $e^{\hat\beta_1}$ (L19 p. 12). (a) and (b) talk about probability, which doesn't change by a constant amount; (d) confuses log odds with odds.
+
+### num
+Same model, $\log\frac{\hat p}{1-\hat p} = -1 + 0.05x$. What is the predicted probability of graduating when parents' income is 0?
+answer: $\frac{e^{-1}}{1 + e^{-1}} \approx 0.27$, a 27% probability.
+why: At $x = 0$ the log odds are $\hat\beta_0 = -1$. The intercept itself is **not** the probability; convert with $e^{\eta}/(1 + e^{\eta})$.
+
+### num
+Same model. At what income do we predict a 50/50 chance of graduating?
+answer: $x = 20$, i.e. \$20,000.
+why: $p = 0.5$ ↔ odds 1 ↔ log odds 0. Solve $0 = -1 + 0.05x$.
+
+### num ★
+Same model. What income difference doubles the predicted odds of graduating?
+answer: $d = \log(2)/0.05 \approx 13.9$, about \$13,900.
+why: A difference of $d$ multiplies the odds by $e^{\hat\beta_1 d}$. Set $e^{0.05d} = 2$ and take logs. It isn't $2/0.05$ or "double the income."
+
+### num ★
+Same model. Above what income do we predict at least a 95% probability of graduating?
+answer: $\log(0.95/0.05) = \log 19 \approx 2.94 \approx 3$, so $3 = 0.05x - 1$ → $x \approx 80$ (exactly 78.9), about \$80,000.
+why: Convert the probability to log odds, set it equal to $\hat\beta_0 + \hat\beta_1 x$, solve for $x$. The notes round $\log 19$ to 3.
+
+### num
+Self-esteem model with $x_1$ = reading score, $x_2$ = income (\$1000s): $\hat\beta_1 = 0.1$. Interpret it.
+answer: Among people with the **same income**, a person with 1 more reading point has odds of high self-esteem about $e^{0.1} \approx 1.11$ times as large: about 11% higher odds (10.5% exactly).
+why: Multiple predictors add "among people with the same [other predictors]." The factor is still $e^{\hat\beta_k}$.
+
+### num ★
+A logistic model has $\hat\beta_1 = -0.2$. By what factor do the odds of $Y = 1$ differ for a 1-unit difference in $x$? Describe it as a percent.
+answer: $e^{-0.2} \approx 0.819$: about **18% lower** odds.
+why: A negative $\hat\beta_1$ gives a factor below 1. Percent change $= (0.819 - 1) \times 100\% \approx -18\%$. A negative multiplier would mean you forgot to exponentiate.
+
+### mc B
+In R, `predict(model1, newdata = data.frame(reading = 18))` prints `1.106332`. What is this number?
+- a) The predicted probability (it's above 1 because of rounding).
+- b) The predicted log odds, $\hat\beta_0 + \hat\beta_1(18)$.
+- c) The predicted odds.
+- d) The predicted Y value.
+why: R's `predict()` returns the log odds by default. Add `type = "response"` for the probability: 0.751. (Python's `.predict()` gives the probability by default.)
+
+### num
+`model1`: (Intercept) $-0.9032$, reading $0.1116$. What is the predicted probability of high self-esteem at reading = 10?
+answer: log odds $= -0.9032 + 0.1116(10) = 0.213$; $p = \frac{e^{0.213}}{1 + e^{0.213}} \approx 0.553$, about 55%.
+why: Plug into the linear part, then convert log odds → probability. Matches `predict(..., type = "response")` = 0.5531.
+
+### mc D
+Which relationship can logistic regression (one predictor $x$) **not** describe?
+- a) $P(Y = 1)$ rises steadily with $x$.
+- b) $P(Y = 1)$ falls steadily with $x$.
+- c) $P(Y = 1)$ is almost flat in $x$.
+- d) $P(Y = 1)$ rises with $x$ and then falls (passing a driving test vs age).
+why: The logistic curve is strictly increasing ($\beta_1 > 0$) or strictly decreasing ($\beta_1 < 0$) over all $x$. Up-then-down breaks the shape assumption (L20).
+
+### tf F
+Logistic regression assumes the error terms are independent and normally distributed.
+why: There is no error term. It assumes the $Y$ values are independent **given $x$** (L20).
+
+### num ★
+`anova(model1, test = "Chisq")`: NULL Resid. Dev 3508.3 on 2583 df; reading Resid. Dev 3431.0 on 2582 df. Give the test statistic, df and conclusion.
+answer: Test statistic $= 3508.3 - 3431.0 = 77.2$ on df $= 2583 - 2582 = 1$; p $< 2.2 \times 10^{-16}$ → reject $H_0: \beta_1 = 0$. Reading score is useful for predicting high self-esteem.
+why: Test vs null model: null deviance − model deviance, $\chi^2$ with df = number of predictors.
+
+### num ★
+Reduced model (reading) deviance 3431.0 on 2582 df; full model (reading + word + math) 3424.1 on 2580 df; p = 0.0318. Test statistic, df, and conclusion at α = 0.05?
+answer: $3431.0 - 3424.1 = 6.90$ on $2582 - 2580 = 2$ df; p = 0.032 < 0.05 → reject $H_0: \beta_{\text{word}} = \beta_{\text{math}} = 0$. Word, math, or both significantly improve prediction of high self-esteem **in a model that already includes reading**.
+why: Nested test: deviance(reduced) − deviance(full), $\chi^2$ with df = df(reduced) − df(full). It doesn't say **which** of the two helps.
+
+### mc A ★
+In the full model, `word` has Estimate 0.0167 and Pr(>|z|) = 0.0863. What is the p-value for $H_a: \beta_{\text{word}} > 0$?
+- a) 0.043
+- b) 0.0863
+- c) 0.173
+- d) 0.957
+why: `Pr(>|z|)` is **two-sided**. The estimate is positive, matching $H_a$, so halve it: $0.0863/2 = 0.043$, which rejects at 0.05 even though the two-sided test doesn't. If the estimate had the wrong sign, the one-sided p-value would be $1 - 0.0863/2 = 0.957$.
+
+### tf F
+We judge how well a logistic regression fits by its $R^2$; a bigger deviance means a better fit.
+why: Neither. We don't use $R^2$; we use the deviance, and **smaller** deviance = better fit.
+
+### num
+A model predicts $\hat p \approx 0.55$ at reading = 10. Of the 187 people with reading = 10, 57% had high self-esteem. What does this check, and what's the verdict?
+answer: Calibration. 55% predicted vs 57% observed: close, so the model looks calibrated at reading = 10.
+why: Calibrated means predicted probabilities ≈ observed frequencies of $Y = 1$. They won't match exactly (randomness). With few repeated $x$ values, bucket the $\hat p_i$ into deciles instead.

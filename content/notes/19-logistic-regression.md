@@ -18,11 +18,13 @@ takeaways:
 - **Interpretation:** a 1-unit difference in $x$ ↔ log odds differ by $\hat\beta_1$ (additive) ↔ odds differ by a **factor** of $e^{\hat\beta_1}$ (multiplicative). For $\hat\beta_1 = 0.05$: $e^{0.05} \approx 1.051$, about 5.1% higher odds.
 - **A difference of $d$** in $x$ multiplies the odds by $e^{\hat\beta_1 d}$. Odds double when $d = \log(2)/\hat\beta_1$.
 - **Multiple predictors:** $e^{\hat\beta_k}$ = multiplicative difference in odds for a 1-unit difference in $x_k$, **with the other predictors held the same**.
+- **Exam wording:** "for [units] whose [x] differ by 1, we expect their **odds** to **differ by a multiplicative factor** of $e^{\hat\beta_1}$." Negative $\hat\beta_1$ → factor below 1 → "__% **lower** odds." Intercept → probability $\frac{e^{\hat\beta_0}}{1+e^{\hat\beta_0}}$ at $x = 0$.
 ---
 
 :::tip What's in the file
-- **Handwritten notes** (14 pages), part 1 of logistic regression. No R handout yet; the plots on this page are drawn from the formulas in the notes.
-- Next lecture (part 2) will presumably cover fitting it in R. A preview of the R syntax is at the bottom, marked "not in the notes."
+- **Handwritten notes** (14 pages), part 1 of logistic regression. The plots on this page are drawn from the formulas in the notes.
+- The R handout (`glm`, `predict`, `anova`) came with part 2: see [L20](#L20). The quick R check at the bottom of this page is marked "not in the notes."
+- **Exam wording:** the "How to say it on the exam" section near the bottom copies the professor's exact phrasing for every coefficient.
 :::
 
 ## A new kind of response
@@ -335,14 +337,57 @@ predict(fit, newdata = data.frame(x = 50), type = "response")  # P(Y = 1 | x = 5
 
 Without `type = "response"`, `predict()` returns the **log odds**, not the probability.
 
+## When $\hat\beta_1$ is negative (not in the notes)
+
+The notes only show positive coefficients, but the same steps work. Suppose a model for $Y$ = 1 if a student passes, $x$ = hours of TV per week, gives $\hat\beta_1 = -0.04$.
+
+1. **Log odds:** a 1-hour difference in $x$ → log odds differ by $-0.04$ (additive).
+2. **Odds:** $e^{-0.04} \approx 0.961$. The factor is **below 1**, so the odds are **lower**: $(0.961 - 1) \times 100\% \approx -3.9\%$, about **3.9% lower odds** of passing.
+3. **Bigger differences:** 10 more hours → factor $e^{-0.04 \times 10} = e^{-0.4} \approx 0.670$, about **33% lower odds**. (Not $10 \times 3.9\% = 39\%$: odds multiply, they don't add.)
+4. **Halving the odds:** set $e^{-0.04 d} = 0.5$ → $d = \log(0.5)/(-0.04) \approx 17.3$ more hours.
+
+:::tip Write "lower," not "−3.9% higher"
+Say "about 3.9% **lower** odds" or "odds about 0.961 times as large." A factor of 0.961 is a 3.9% **decrease**, and $e^{\hat\beta}$ is never negative: if you get a negative odds multiplier, you forgot to exponentiate.
+:::
+
+## How to say it on the exam
+
+These sentences follow the professor's wording in the handwritten notes. Note that she says "**differ**," comparing two units, rather than "increase."
+
+:::template $\hat\beta_1$ on the log odds scale (notes p. 11)
+"$\hat\beta_1$ is the expected difference in **log odds** [of Y = 1] for a **one-unit difference in x**." 1-unit (additive) difference in $x$ → expect a $\hat\beta_1$ (additive) difference in log odds.
+:::
+
+:::template $\hat\beta_1$ on the odds scale (notes p. 12) ★
+"For [units] whose [x] differ by 1 [unit], we expect their **odds** of [Y = 1 outcome] to differ by a **multiplicative factor** of $\exp(\hat\beta_1)$, i.e. $\exp(0.05) \approx 1.051$, approximately a **5.1%** difference."
+:::
+
+:::template Several predictors (notes p. 13–14)
+"**Among people with the same** [other predictors], we estimate a person with 1 more [unit of $x_k$] has ($\exp(\hat\beta_k) \approx$ __) about __% higher odds of [Y = 1 outcome]."
+:::
+
+:::template Intercept $\hat\beta_0$ (notes p. 10, 13)
+She turns $\hat\beta_0$ into a **probability**: "If [x] = 0, we predict a $\frac{\exp(\hat\beta_0)}{1 + \exp(\hat\beta_0)}$ = __% probability of [Y = 1 outcome]." With several predictors: "expected probability of [Y = 1] for 0 [x₁] and 0 [x₂]."
+:::
+
+:::template A difference of d units (notes p. 12–13)
+"When $x$ differs by $d$, the predicted odds differ by a **factor** of $\exp(\hat\beta_1 d)$." Doubling: "For [units] with [$\log(2)/\hat\beta_1$] more [x], we predict their odds of [Y = 1] are **twice as high** (compared to [units] with [that much] less [x])."
+:::
+
+:::template 50/50 and other thresholds (notes p. 10–11)
+"For [x] of [value], we predict a 50/50 chance [Y = 1 outcome]." / "For [x] of [value] and above, we predict at least [p*] probability of [Y = 1 outcome]."
+:::
+
 ## Remember for the test
 
 :::tip On the exam
 1. **Say what's modeled:** $P(Y = 1 \mid x)$, through the log odds. Say which outcome is $Y = 1$.
 2. **Why not linear:** a line can give $\hat p < 0$ or $> 1$ at realistic $x$.
 3. **Convert fluently:** $p \to$ odds $= \frac{p}{1-p} \to$ log odds $= \log\frac{p}{1-p}$; back with $p = \frac{e^{\eta}}{1 + e^{\eta}}$ where $\eta = \hat\beta_0 + \hat\beta_1 x$.
-4. **Interpret $\hat\beta_1$ as $e^{\hat\beta_1}$:** "a 1-unit difference in $x$ is associated with odds that are $e^{\hat\beta_1}$ times as large" (multiplicative), never "probability changes by $\hat\beta_1$."
-5. **Thresholds:** set log odds of $p^*$ equal to the linear part and solve for $x$. 50/50 ↔ log odds 0.
-6. **Odds factor $k$:** $d = \log(k)/\hat\beta_1$.
-7. **Multiple predictors:** add "among [units] with the same [other predictors]."
+4. **Interpret $\hat\beta_1$ as $e^{\hat\beta_1}$:** "for [units] whose [x] differ by 1, we expect their odds of [Y = 1] to differ by a multiplicative factor of $e^{\hat\beta_1}$" (the professor's wording), never "probability changes by $\hat\beta_1$." Odds, not probability; "differ," not "increase."
+5. **Negative $\hat\beta_1$:** $e^{\hat\beta_1} < 1$ → "__% **lower** odds." A negative multiplier means you forgot to exponentiate.
+6. **Intercept:** convert to a probability, $\frac{e^{\hat\beta_0}}{1 + e^{\hat\beta_0}}$, the predicted $P(Y = 1)$ when every $x = 0$.
+7. **Thresholds:** set log odds of $p^*$ equal to the linear part and solve for $x$. 50/50 ↔ log odds 0.
+8. **Odds factor $k$:** $d = \log(k)/\hat\beta_1$.
+9. **Multiple predictors:** add "among [units] with the same [other predictors]."
 :::

@@ -553,8 +553,8 @@ function quizHTML(){
   const topics = [...new Set((S.quiz || []).map(q => q.topic))];
   const st = quizStats(); const list = quizList();
   const chip = (attr, val, cur, label) => `<button type="button" class="chip" data-${attr}="${val}" aria-pressed="${cur === val}">${label}</button>`;
-  return `<header class="head"><div class="eyebrow"><span class="tc-lec">Practice exams · PE1 · 1B · 1C · Exam 1</span></div><h2>Quiz</h2>
-    <p class="lede">${(S.quiz||[]).length} true/false questions from the practice exams (PE1, 1B and 1C) and the real Exam 1. Tap an answer to see why. ★ marks the harder ones. Your progress is saved on this device.</p></header>
+  return `<header class="head"><div class="eyebrow"><span class="tc-lec">Practice exams · PE1 · 1B · 1C · Exam 1 · Logistic regression</span></div><h2>Quiz</h2>
+    <p class="lede">${(S.quiz||[]).length} questions: true/false from the practice exams (PE1, 1B and 1C) and the real Exam 1, plus logistic regression practice (L19–L20) written from the lectures. Tap an answer to see why. ★ marks the harder ones. Your progress is saved on this device.</p></header>
     <section class="block qbar">
       <div class="q-score"><div><b>${st.r}</b> correct of <b>${st.a}</b> answered${st.a ? ` · ${Math.round(100 * st.r / st.a)}%` : ''}</div><div class="q-meter"><span style="width:${st.n ? 100 * st.a / st.n : 0}%"></span></div><div class="q-sub">${st.a} of ${st.n} done</div></div>
       <label class="q-sel">Topic <select id="qTopic"><option value="all">All topics</option>${topics.map(t => `<option value="${esc(t)}"${qTopic === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
