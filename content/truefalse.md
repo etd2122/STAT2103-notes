@@ -182,3 +182,19 @@ Every true/false idea from the Exam 1 practice questions (marked **PE #**), plus
 <li><b class="t">TRUE</b> <span>An AR(1) model can be fit with ordinary least squares by regressing $Y_t$ on a lagged column $Y_{t-1}$.</span><em>Eggs: lm(eggprice ~ eggprice_lag1) gives 0.329 + 0.911 × last week's price.</em></li>
 <li><b class="f">FALSE</b> <span>The partial correlogram is the only valid way to choose how many lags to include.</span><em>It's one quick and simple strategy; other procedures exist, as for choosing predictors in regression.</em></li>
 </ul>
+
+## Correlated errors and generalized least squares
+
+<ul class="tf">
+<li><b class="t">TRUE</b> <span>Adding a predictor to a regression can sometimes make correlated-looking errors appear independent.</span><em>The correlation can come from an omitted predictor that's similar week to week, like weather or road construction (L22).</em></li>
+<li><b class="f">FALSE</b> <span>In the AR(1) error model, we include an intercept: $\varepsilon_t = \beta_0 + \rho\,\varepsilon_{t-1} + w_t$.</span><em>No intercept, so that $E(\varepsilon_t) = \rho E(\varepsilon_{t-1}) + E(w_t) = 0$.</em></li>
+<li><b class="f">FALSE</b> <span>In the AR(1) error model, $\rho$ can be any real number.</span><em>We assume $-1 \le \rho \le 1$ because it's a correlation. With $|\rho| > 1$ the errors couldn't all have the same variance.</em></li>
+<li><b class="t">TRUE</b> <span>In the AR(1) error model, the $w_t$ terms are independent.</span><em>$w_t \overset{iid}{\sim} N(0, \sigma^2)$. The correlation in $\varepsilon_t$ comes entirely from the $\rho\,\varepsilon_{t-1}$ term.</em></li>
+<li><b class="f">FALSE</b> <span>Generalized least squares minimizes the same sum of squared residuals as OLS.</span><em>GLS minimizes a more complicated expression that includes $\rho$, so its coefficients differ slightly (Example 1: slope 1.669 vs 1.742).</em></li>
+<li><b class="t">TRUE</b> <span>In the gls output, Phi is the estimated lag 1 autocorrelation of the errors.</span><em>Example 1: Phi = 0.919.</em></li>
+<li><b class="f">FALSE</b> <span>If the GLS residuals still look correlated, the AR(1) model must be wrong.</span><em>GLS residuals can look correlated even when the model is correct. Diagnose with the OLS residuals, then fit GLS.</em></li>
+<li><b class="f">FALSE</b> <span>To predict y for a given x at an arbitrary, unspecified time point, add $\hat\rho\,\hat e_T$ to the fitted line.</span><em>That term is only for forecasting the <b>next</b> point after the last observation, $\hat y_{T+1}$.</em></li>
+<li><b class="t">TRUE</b> <span>Sorting rows by y can make independent errors look autocorrelated.</span><em>L22 Example 2: simulated independent errors, sorted by y, gave runs in the residual plot and a big lag 1 partial autocorrelation. The order has no meaning, so an AR(1) model would be wrong.</em></li>
+<li><b class="f">FALSE</b> <span>corAR1(form = ~1) works no matter how the rows are ordered.</span><em>~1 uses the row order as the time order, so the rows must be in the order the data were collected.</em></li>
+</ul>
+
