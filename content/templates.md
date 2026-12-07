@@ -222,6 +222,24 @@ The intercept is the expected y for the **baseline** level (with all other predi
 "With [y] = [value] at the last time point, we forecast [$\hat\beta_0 + \hat\beta_1 \times$ value] for the next one. Plugging that in gives [value 2] for the step after, which is less certain because it treats the first forecast as if it were known."
 :::
 
+## Regression with correlated errors (GLS)
+
+:::template Estimated autocorrelation of the errors (Phi)
+"The estimated lag 1 autocorrelation of the error terms is $\hat\rho$ = [Phi] (row `Phi` in the gls output): errors one time step apart are [strongly / weakly] [positively / negatively] correlated." (Example 1: Phi = 0.919, strong positive correlation.)
+:::
+
+:::template GLS confidence interval for the slope
+"Allowing for AR(1) errors, we are 95% confident that a [1 unit] increase in [x] is associated with an increase of between [lower] and [upper] in the average [y]. The interval [does not include / includes] 0, so [there is / there isn't] strong evidence of a linear relationship." (Example 1: between 1.619 and 1.720.)
+:::
+
+:::template Diagnosing AR(1) residuals before fitting GLS
+"The OLS residuals plotted in order come in runs above and below 0, the plot of $\hat e_i$ vs $\hat e_{i+1}$ is a rising diagonal, and the partial autocorrelations are outside the dashed lines only at lag 1. Since the rows are in the order the data were collected, an AR(1) structure for the errors is appropriate, so we fit a GLS model with corAR1."
+:::
+
+:::template Forecast with AR(1) errors
+"For the next time point with [x] = [value], we forecast $\hat\beta_0 + \hat\beta_1 \times$ [value] $+ \hat\rho \times$ [last residual] = [answer]. The last term adds [$\hat\rho \hat e_T$] because the final observation was [above / below] the line and the errors are correlated."
+:::
+
 ## Probability
 
 :::template Expected value and SD of a random variable
