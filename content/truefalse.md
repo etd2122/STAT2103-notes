@@ -198,3 +198,17 @@ Every true/false idea from the Exam 1 practice questions (marked **PE #**), plus
 <li><b class="f">FALSE</b> <span>corAR1(form = ~1) works no matter how the rows are ordered.</span><em>~1 uses the row order as the time order, so the rows must be in the order the data were collected.</em></li>
 </ul>
 
+## Mixed effects models
+
+<ul class="tf">
+<li><b class="t">TRUE</b> <span>Correlated error terms can arise even when data are not collected over time.</span><em>Grouped data (students at schools, patients at hospitals) can have errors correlated within each group (L23).</em></li>
+<li><b class="f">FALSE</b> <span>In the within-school model, errors for students at different schools have correlation $\rho$.</span><em>$\text{corr}(\varepsilon_{ij}, \varepsilon_{k\ell}) = 0$ for $j \ne \ell$. Only students at the same school are correlated.</em></li>
+<li><b class="t">TRUE</b> <span>Generalized least squares can be used with correlation structures other than AR(1).</span><em>It can assume within-group correlation instead.</em></li>
+<li><b class="f">FALSE</b> <span>In $y_{ij} = \beta_0 + \alpha_j + \beta_1 x_{ij} + \varepsilon_{ij}$, one school is the baseline with $\alpha = 0$.</span><em>Every school gets an offset, and the offsets are constrained to average 0.</em></li>
+<li><b class="t">TRUE</b> <span>With $\frac1J\sum\alpha_j = 0$, the predicted score for a student whose school is unknown is $\hat\beta_0 + \hat\beta_1 x$.</span><em>$\beta_0 + \beta_1 x$ is the average line across schools.</em></li>
+<li><b class="f">FALSE</b> <span>School should be a fixed effect because we want to know each school's average score.</span><em>The schools are a random sample; usually the variability of the offsets is what's interesting, so school is a random effect.</em></li>
+<li><b class="t">TRUE</b> <span>Urban/suburban/rural region is naturally a fixed effect.</span><em>All 3 levels are in the data and each level's coefficient is of interest.</em></li>
+<li><b class="t">TRUE</b> <span>A model with both random and fixed effects is called a mixed effects model.</span><em>$\alpha_j$ random (per group), $\beta_1$ fixed (shared across groups).</em></li>
+<li><b class="f">FALSE</b> <span>In a random-slopes model, every school has slope $\beta_1$.</span><em>School $j$'s slope is $\beta_1 + c_j$. $\beta_1$ is the average slope across schools.</em></li>
+<li><b class="t">TRUE</b> <span>In repeated measures data, each subject can be treated as its own group with its own offset.</span><em>Chick weights: $y_{jt} = \beta_0 + \alpha_j + \beta_1\,\text{diet}_j + \beta_2\,\text{time} + \varepsilon_{jt}$, optionally with AR(1) errors within each chick.</em></li>
+</ul>
