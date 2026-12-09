@@ -240,6 +240,24 @@ The intercept is the expected y for the **baseline** level (with all other predi
 "For the next time point with [x] = [value], we forecast $\hat\beta_0 + \hat\beta_1 \times$ [value] $+ \hat\rho \times$ [last residual] = [answer]. The last term adds [$\hat\rho \hat e_T$] because the final observation was [above / below] the line and the errors are correlated."
 :::
 
+## Mixed effects models
+
+:::template Why grouped data violates independence
+"Students at the same [school] tend to have [higher / lower] [y] than [x] alone predicts, so their residuals are mostly [positive / negative] together. The error terms are correlated within [school], which violates the independence assumption of the linear model."
+:::
+
+:::template Interpreting the school offset
+"$\alpha_j$ is how much higher (or lower, if negative) the average [y] at school $j$ is than the average line $\beta_0 + \beta_1 x$, for students with the same [x]. The offsets average to 0 across schools."
+:::
+
+:::template Fixed or random effect?
+"[Variable] should be a [fixed / random] effect because the data contain [all possible levels / only a random sample of the possible levels], and we are interested in [the coefficient for each level / how much the levels vary, not each level's value]."
+:::
+
+:::template Random slope interpretation
+"At school $j$, a [1 unit] increase in [x] is associated with a $\beta_1 + c_j$ change in average [y]. Since the $c_j$ average to 0, the average slope across schools is $\beta_1$, but the association can differ from school to school."
+:::
+
 ## Probability
 
 :::template Expected value and SD of a random variable
