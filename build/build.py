@@ -275,6 +275,8 @@ def main():
                 "topics": csv(meta.get("topics", "")), "summary": render(meta.get("summary", ""), True), "sections": sections,
             })
     # interpretation templates (shown on the Formula sheet page)
+    # order homework by number (HW10 after HW9, not after HW1)
+    site["homework"].sort(key=lambda h: int(h["num"]))
     if os.path.exists(J("content", "templates.md")):
         html_, toc = notes_body(open(J("content", "templates.md"), encoding="utf-8").read(), [], "TPL")
         site["templates"] = {"html": html_, "toc": toc}
