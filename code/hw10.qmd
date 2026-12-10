@@ -1,0 +1,183 @@
+---
+title: "STAT 2103 · Homework 10"
+author: "Emelia Davis"
+date: today
+format:
+  html:
+    toc: true
+    embed-resources: true
+  pdf:
+    toc: false
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+```{r setup}
+# Put chlorine.csv and eggsales.csv in the same folder as this .qmd file.
+# install.packages("nlme")   # run once if library(nlme) gives an error
+library(nlme)
+
+chlorine <- read.csv("chlorine.csv")
+eggs     <- read.csv("eggsales.csv")
+
+dim(chlorine)   # 48 hourly measurements, 1 column
+dim(eggs)       # 52 weeks: Week, Sales (1000s of cartons), Price ($)
+```
+
+# Question 1 · Chlorine concentration
+
+```{r q1-setup}
+y <- chlorine$chlorine   # ppm, in hour order
+n <- length(y)
+n
+```
+
+## 1(a) Trend over time
+
+```{r q1a}
+plot(y, type = "l", xlab = "Hour", ylab = "Chlorine (ppm)",
+     main = "Chlorine concentration over 48 hours")
+points(y)
+abline(h = mean(y), lty = 2)   # dashed line at the overall mean
+```
+
+**Comment:** _[Overall direction over the 48 hours? Do high hours tend to be followed by high hours? Any repeating up-and-down pattern?]_
+
+## 1(b) Correlograms
+
+```{r q1b}
+par(mfrow = c(1, 2))
+acf(y,  main = "Autocorrelation")
+pacf(y, main = "Partial autocorrelation")
+par(mfrow = c(1, 1))
+
+# The numbers behind the bars, and the height of the dashed lines
+round(acf(y,  plot = FALSE)$acf[2:7], 3)   # lags 1-6 (acf starts at lag 0)
+round(pacf(y, plot = FALSE)$acf[1:6], 3)   # lags 1-6 (pacf starts at lag 1)
+2 / sqrt(n)                                # approx. dashed-line height
+```
+
+## 1(c) Which order AR model?
+
+**Answer:** _[Which lags of the **partial** autocorrelation are clearly outside the dashed lines, and where does it cut off? An AR(p) model has a pacf that cuts off after lag p (L21). If one later bar is only just outside the line, say whether you think it's chance.]_
+
+# Question 2 · Egg sales vs price: OLS
+
+## 2(a) OLS fit
+
+```{r q2a}
+ols <- lm(Sales ~ Price, data = eggs)
+summary(ols)
+coef(ols)
+```
+
+**Estimated coefficients:** _[Sales-hat = b0 + b1 · Price, with your numbers. Sales is in thousands of cartons.]_
+
+## 2(b) Residuals in order
+
+```{r q2b}
+res <- residuals(ols)
+plot(res, type = "l", xlab = "Index (week)", ylab = "Residual",
+     main = "OLS residuals vs. index")
+points(res)
+abline(h = 0, lty = 2)
+```
+
+## 2(c) 95% CI for the slope (OLS)
+
+```{r q2c}
+confint(ols, "Price", level = 0.95)
+```
+
+## 2(d) Residual t+1 vs residual t
+
+```{r q2d}
+m <- length(res)
+plot(x = res[1:(m - 1)], y = res[2:m],
+     xlab = "Residual t", ylab = "Residual t+1",
+     main = "Lagged residuals")
+abline(h = 0, v = 0, lty = 2)
+cor(res[1:(m - 1)], res[2:m])   # lag 1 correlation of the residuals
+```
+
+## 2(e) Partial autocorrelations of the residuals
+
+```{r q2e}
+pacf(res, main = "PACF of OLS residuals")
+```
+
+## 2(f) Correlation structure?
+
+**Answer:** _[(b): runs of same-sign residuals? (d): diagonal or blob? (e): which lags stick out, and where does it cut off? Conclude what kind of correlation structure, if any.]_
+
+# Question 3 · Egg sales vs price: GLS with AR(1) errors
+
+```{r q3-fit}
+gls_fit <- gls(Sales ~ Price, data = eggs, corr = corAR1(form = ~1))
+summary(gls_fit)
+```
+
+## 3(a) Coefficients vs OLS
+
+```{r q3a}
+cbind(OLS = coef(ols), GLS = coef(gls_fit))
+```
+
+**Comparison:** _[Same sign? How much did each coefficient move?]_
+
+## 3(b) Lag 1 autocorrelation (Phi = rho-hat)
+
+```{r q3b}
+rho <- unname(coef(gls_fit$modelStruct$corStruct, unconstrained = FALSE))
+rho   # same number as "Phi" in summary(gls_fit)
+```
+
+## 3(c) 95% CI for the slope (GLS) vs OLS
+
+```{r q3c}
+intervals(gls_fit, which = "coef")
+confint(ols, "Price")   # 2(c) again, for comparison
+
+# widths
+diff(intervals(gls_fit, which = "coef")$coef["Price", c("lower", "upper")])
+diff(confint(ols, "Price")[1, ])
+```
+
+**Which is more appropriate:** _[Which interval is wider? Which one assumes independent errors, and did 2(f) show they aren't independent? (L21: correlated errors make OLS standard errors invalid, usually too small.)]_
+
+## 3(d) Prediction for an arbitrary week, price $3.00
+
+```{r q3d}
+b <- unname(coef(gls_fit))   # b[1] = intercept, b[2] = slope
+b[1] + b[2] * 3.00
+predict(gls_fit, newdata = data.frame(Price = 3.00))   # same number
+```
+
+_[Arbitrary, unspecified week → no residual term (L22).]_
+
+## 3(e) Residual for week 52
+
+```{r q3e}
+e52 <- eggs$Sales[52] - (b[1] + b[2] * eggs$Price[52])
+e52
+residuals(gls_fit)[52]   # same number
+```
+
+## 3(f) Predicted error term for week 53
+
+```{r q3f}
+eps53_hat <- rho * e52     # E(eps_53 | eps_52) = rho * eps_52
+eps53_hat
+```
+
+## 3(g) Predicted sales in week 53 at price $2.25
+
+```{r q3g}
+y53_hat <- b[1] + b[2] * 2.25 + rho * e52
+y53_hat
+b[1] + b[2] * 2.25        # without the residual term, for comparison
+```
+
+_[Week 53 is the week right after the data ends, so the forecast includes rho-hat · e52 (L22).]_
