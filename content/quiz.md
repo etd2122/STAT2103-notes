@@ -263,3 +263,98 @@ why: Neither. We don't use $R^2$; we use the deviance, and **smaller** deviance 
 A model predicts $\hat p \approx 0.55$ at reading = 10. Of the 187 people with reading = 10, 57% had high self-esteem. What does this check, and what's the verdict?
 answer: Calibration. 55% predicted vs 57% observed: close, so the model looks calibrated at reading = 10.
 why: Calibrated means predicted probabilities ≈ observed frequencies of $Y = 1$. They won't match exactly (randomness). With few repeated $x$ values, bucket the $\hat p_i$ into deciles instead.
+
+## Practice exam 2 · PE2
+
+### tf F
+In $\hat y = \hat\beta_0 + \hat\beta_1 x_1 + \hat\beta_2 x_2$, each estimated coefficient has the same value as in a simple regression using only that predictor. *(PE2 #1)*
+why: In multiple regression each slope holds the other predictor constant, so the estimates generally change.
+
+### tf F
+One test of $H_0: \beta_1 = \beta_2 = \beta_3 = 0$ is mathematically equivalent to three separate tests of $H_0: \beta_k = 0$. *(PE2 #2)*
+why: Three 5% tests have more than a 5% chance of at least one false rejection. The overall F test keeps it at 5%.
+
+### tf T
+The sum of squared residuals always decreases (or stays the same) when a predictor is added, even a useless one. *(PE2 #3)*
+why: The bigger model can copy the smaller one by setting the new slope to 0, so least squares never does worse.
+
+### tf T
+With more than two predictors, VIFs can reveal multicollinearity that pairwise relationships don't show. *(PE2 #4)*
+why: If $x_3 \approx x_1 + x_2$, each pair can look only moderately correlated. VIF uses all the other predictors together.
+
+### tf F
+Adjusted $R^2$ accounts for the additional uncertainty caused by correlation between predictors. *(PE2 #5)*
+why: It accounts for the **number** of predictors. Correlation between predictors is what the VIF measures.
+
+### tf T
+Without an interaction between quantitative $X_1$ and categorical $X_2$, the regression lines for each category must be parallel. *(PE2 #6)*
+why: Only the intercepts can differ. An interaction lets the slopes differ too.
+
+### tf T
+If a logistic regression fits well, the observed frequency of success among subjects with similar X should be close to the predicted probabilities. *(PE2 #7)*
+why: That's calibration.
+
+### tf T
+The partial autocorrelation is more useful than the autocorrelation for choosing the order of an autoregressive model. *(PE2 #8)*
+why: For an AR(p) model the partial autocorrelations cut off after lag p. The regular ones just trail off.
+
+### tf F
+Correlated errors only arise in time series data. *(PE2 #9)*
+why: Grouped data has them too: students at the same school, or repeated measurements on one subject.
+
+### tf F ★
+With correlated errors, generalized least squares gives the same estimated slope and intercept as OLS, but with valid CIs and tests. *(PE2 #10)*
+why: The CIs and tests part is right, but GLS minimizes a different expression, so the estimates differ somewhat.
+
+### mc B
+Point A has a typical x and a very large y. Point B has an x far from all the other data and sits below the trend. Removing which point would likely change the slope more? *(PE2 #11)*
+- a) point A
+- b) point B
+- c) not enough information
+why: B is a leverage point, far from $\bar x$. A is a y outlier, which mainly inflates $\hat\sigma$.
+
+### mc C
+The sample correlation between $X_1$ and $X_2$ is 0.9. The least squares estimators $\hat\beta_1$ and $\hat\beta_2$… *(PE2 #12)*
+- a) cannot be calculated
+- b) are not valid
+- c) have high variance
+why: They can't be calculated only when the collinearity is exact. Here they're still unbiased, just imprecise.
+
+### mc D ★
+$\log(\hat y) = \hat\beta_0 + \hat\beta_1 \log(x)$. Which is accurate? *(PE2 #13)*
+- a) x differs by 3 → $\hat y$ differs by $3\hat\beta_1$
+- b) x differs by 3 → $\hat y$ differs by a factor of $e^{\hat\beta_1}$
+- c) x differs by a factor of 3 → $\hat y$ differs by a factor of $e^{3\hat\beta_1}$
+- d) x differs by a factor of 3 → $\hat y$ differs by a factor of $3^{\hat\beta_1}$
+why: $\log\hat y_2 - \log\hat y_1 = \hat\beta_1 \log 3$, and exponentiating gives $3^{\hat\beta_1}$.
+
+### mc C
+$\hat y = -1.84 + 0.53x_1 + 1.79x_2 - 0.003x_1x_2$, where $x_2 = 1$ for mothers with prenatal care. What is the equation for mothers **with** prenatal care? *(PE2 #14)*
+- a) $\hat y = -1.84 + 0.53x_1$
+- b) $\hat y = -0.05 + 1.79x_1$
+- c) $\hat y = -0.05 + 0.527x_1$
+- d) $\hat y = 1.79 + 0.53x_1$
+why: Set $x_2 = 1$: the intercept is $-1.84 + 1.79$ and the slope is $0.53 - 0.003$.
+
+### mc A
+Which tool(s) could compare the model $\hat y = \hat\beta_0 + \hat\beta_1x_1 + \hat\beta_2x_2 + \hat\beta_3x_1x_2$ with one that uses only $x_1$? *(PE2 #15)*
+- a) F test or adjusted $R^2$
+- b) F test only
+- c) adjusted $R^2$ only
+- d) neither
+why: The models are nested, so the F test of $H_0: \beta_2 = \beta_3 = 0$ works, and adjusted $R^2$ handles different numbers of predictors.
+
+### num ★
+Logistic regression of collision on years of experience: $\hat\beta_0 = -0.40$, $\hat\beta_1 = -0.08$. Interpret both numbers. *(PE2 FR 4)*
+answer: A driver with no experience has an estimated $\frac{e^{-0.4}}{1 + e^{-0.4}} \approx 40.1\%$ probability of a collision. For a one-year difference in experience, the more experienced driver has $e^{-0.08} \approx 0.92$ times the **odds**, about 8% lower odds.
+why: Intercept → probability at $x = 0$. Slope → multiplicative factor on the odds, not the probability.
+
+### num ★
+In the same model ($\hat\beta_0 = -0.40$, $\hat\beta_1 = -0.08$), at what experience is the predicted probability 50%, and what does that mean? *(PE2 FR 4d)*
+answer: $0 = -0.40 - 0.08x$ → $x = -5$. Negative experience is impossible, so the estimated probability is below 50% for all drivers.
+why: Probability 0.5 means log odds of 0.
+
+### num
+Efficiency (mpg) $= 30.2 - 7.7\,\text{SUV} - 13.1\,\text{truck} + 0.32\,\text{Age}$. Estimate the average for ten-year-old sedans, and the SUV vs truck difference at the same age. *(PE2 FR 5a–b)*
+answer: Sedans: $30.2 + 0.32(10) = 33.4$ mpg. SUVs average $-7.7 - (-13.1) = 5.4$ mpg more than trucks of the same age.
+why: Sedan is the baseline (both indicators 0). Two non-baseline groups differ by the difference of their coefficients.

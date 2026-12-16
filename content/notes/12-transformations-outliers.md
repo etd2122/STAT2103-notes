@@ -8,7 +8,7 @@ examples: R9
 topics: assumption recap, residual plots, transformations, log(y) model, log-log model, multiplicative interpretation, outliers, leverage points, sensitivity analysis
 summary: A recap of what each broken assumption costs you, then how to use transformations. You fit a regression to the transformed data, convert predictions back with e^(...), and read the log slopes as multiplicative differences. The last part covers outliers (unusual y) and leverage points (unusual x): what they do to the fit and what to do about them. Your instructor said transformations in depth won't be on the exam.
 takeaways:
-- **Exam scope:** transformations in depth are **not** on the exam. Know *why* you'd transform (to fix non-linearity or non-constant variance) and that you then fit a regular regression to the transformed data. You don't need to master the log interpretations.
+- **Exam scope:** transformations in depth are **not** on the exam. Know *why* you'd transform (to fix non-linearity or non-constant variance) and that you then fit a regular regression to the transformed data. You don't need to master the log interpretations in depth, **but** the Exam 2 practice set has a log–log slope question ([PE2](#PE2) #13), so know the basic slope rule for each log model.
 - Recap: a **linearity** violation breaks everything (estimates, predictions, inference). Violations of the **error** assumptions (constant variance, Normality, independence) leave $\hat\beta_0, \hat\beta_1$ and predictions valid but break CIs, tests and PIs.
 - Transforming x, y or both (log, √, x²) can fix linearity and non-constant variance, and sometimes Normality. For non-constant variance, transforming **only x** won't help. $\sqrt y$ and $\log y$ shrink big values more than small ones, which evens out the spread.
 - To predict on the original scale, plug x into the fitted model, then **undo** the transformation: $\hat y = e^{\log \hat y}$.
@@ -19,6 +19,8 @@ takeaways:
 
 :::tip Exam scope
 Your instructor said **transformations in depth will not be on the exam**. The interpretation sections below (log-y and log–log slopes) are here for reference and for HW. Focus on the recap, *why* and *when* to transform, and the outlier/leverage section.
+
+**Update for Exam 2:** the practice set includes a log–log slope question ([PE2](#PE2) #13). Know that if x is $k$ times as large, predicted y is $k^{\hat\beta_1}$ times as large.
 :::
 
 ## Recap: why assumptions matter
