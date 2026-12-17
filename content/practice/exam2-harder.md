@@ -16,7 +16,7 @@ summary: Seven multi-part problems in the style of Section 3 of the Exam 2 pract
 
 ## Cheat sheet: which tool answers which question
 
-[**Print the one-page version**](assignments/which-test-cheat-sheet.pdf). Find the question in the first column, then read across.
+[**Print it, front and back**](assignments/which-test-cheat-sheet.pdf). Find the question in the first column, then read across.
 
 | The question asks… | Use | $H_0$ | Where to look | A small p-value means |
 |---|---|---|---|---|
@@ -57,6 +57,37 @@ Residual df $= n - p - 1$. Both need **nested** models: the reduced model is the
 | big SEs, high VIF | collinearity | yes, but imprecise | valid, low power | drop or combine predictors |
 | unusual **y**, typical x | y outlier | barely move | $\hat\sigma$ ↑, CIs wider, p larger | delete **only** if it's an error; otherwise compare fits |
 | unusual **x** | leverage point | slope can move a lot | can change a lot | same as for a y outlier |
+
+## Logistic regression: how to interpret the numbers
+
+Example: estimated log odds of a collision $= -0.40 - 0.08\,\text{experience}$.
+
+| Scale | Formula | Possible values | 50% chance is | Example at 5 years |
+|---|---|---|---|---|
+| **Log odds** (logit) | $\hat\beta_0 + \hat\beta_1 x$ | any number | 0 | $-0.40 - 0.08(5) = -0.80$ |
+| **Odds** | $e^{\hat\beta_0 + \hat\beta_1 x}$ | 0 and up | 1 | $e^{-0.80} \approx 0.449$ |
+| **Probability** | $\dfrac{\text{odds}}{1 + \text{odds}}$ | 0 to 1 | 0.5 | $\dfrac{0.449}{1.449} \approx 0.31$ |
+
+| The question says… | Do this | Word it as |
+|---|---|---|
+| "Interpret the **intercept**" | $\dfrac{e^{\hat\beta_0}}{1 + e^{\hat\beta_0}}$ | "For a driver with **0** years of experience, we estimate a 40.1% **probability** of a collision." |
+| "Interpret the **coefficient**" | $e^{\hat\beta_1}$ | "For two drivers one year apart in experience, the more experienced one has 0.92 **times the odds** of a collision." |
+| "…for a difference of **k** units" | $e^{k\hat\beta_1}$ | 10 years: $e^{-0.8} \approx 0.45$ times the odds |
+| "What's the **probability** at x = …?" | log odds → odds → probability | "We estimate a 31% **probability**…" |
+| "At what x is the **probability** p?" | set $\log\left(\dfrac{p}{1-p}\right) = \hat\beta_0 + \hat\beta_1 x$, solve | for 50%, the left side is $\log(1) = 0$ |
+
+| $e^{\hat\beta_1}$ | "times the odds" | "percent" version: subtract 1 first |
+|---|---|---|
+| below 1 (negative $\hat\beta_1$), e.g. 0.92 | "0.92 times the odds" | $0.92 - 1 = -0.08$ → "8% **lower** odds" |
+| above 1 (positive $\hat\beta_1$), e.g. 1.25 | "1.25 times the odds" | $1.25 - 1 = 0.25$ → "25% **higher** odds" |
+
+:::tip Check your sentence before moving on
+1. **Who is compared?** Two subjects one unit of x apart, or one subject at a specific x.
+2. **Right word?** Coefficient → **odds**. Intercept or specific x → **probability**.
+3. **Right direction?** Negative coefficient → lower. Positive → higher.
+4. **Percent?** Subtract 1 first. 0.92 means 8% lower, **not** 92% lower.
+5. **Other predictors in the model?** Add "with the same [other predictors]."
+:::
 
 === problems ===
 
