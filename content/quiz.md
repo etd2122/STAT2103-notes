@@ -358,3 +358,162 @@ why: Probability 0.5 means log odds of 0.
 Efficiency (mpg) $= 30.2 - 7.7\,\text{SUV} - 13.1\,\text{truck} + 0.32\,\text{Age}$. Estimate the average for ten-year-old sedans, and the SUV vs truck difference at the same age. *(PE2 FR 5a–b)*
 answer: Sedans: $30.2 + 0.32(10) = 33.4$ mpg. SUVs average $-7.7 - (-13.1) = 5.4$ mpg more than trucks of the same age.
 why: Sedan is the baseline (both indicators 0). Two non-baseline groups differ by the difference of their coefficients.
+
+## Drills · Model fit and tests
+
+### mc C
+`anova(lm(y ~ x1), lm(y ~ x1 + x2 + x3))` tests which null hypothesis?
+- a) $\beta_1 = \beta_2 = \beta_3 = 0$
+- b) $\beta_1 = 0$
+- c) $\beta_2 = \beta_3 = 0$
+- d) $\beta_2 = \beta_3$
+why: $H_0$ sets to zero the coefficients that are in the full model but not the reduced one. (a) is the overall F test.
+
+### mc B ★
+The overall F test has p < 0.001, but all four t tests have p > 0.2. What is the most likely explanation?
+- a) The F test was computed incorrectly.
+- b) The predictors are collinear, so each adds little once the others are in the model.
+- c) None of the predictors is related to y.
+- d) The errors are not Normal.
+why: Each t test asks what one predictor adds given all the others. Predictors that share information all look dispensable one at a time.
+
+### mc A
+Adding a third predictor moves $R^2$ from 0.610 to 0.613 and adjusted $R^2$ from 0.602 to 0.601. Best conclusion?
+- a) The new predictor probably isn't worth including.
+- b) The new predictor is useful, because $R^2$ went up.
+- c) The calculation is wrong, because both must move in the same direction.
+- d) The new predictor is collinear with the others.
+why: $R^2$ never falls when you add a predictor. Adjusted $R^2$ fell, so the improvement didn't pay for the extra predictor.
+
+### mc D
+Which pair of models can **not** be compared with an F test?
+- a) y ~ x1 and y ~ x1 + x2
+- b) y ~ x1 and y ~ x1 * x2
+- c) y ~ x1 + x2 and y ~ x1 * x2
+- d) y ~ x1 + x2 and y ~ x1 + x3
+why: The F test needs nested models. In (d), neither model is the other with some $\beta$'s set to 0. Use adjusted $R^2$.
+
+### mc B
+n = 50. The full model has 4 predictors and the reduced model has 1. What are the df of the partial F statistic?
+- a) 4 and 45
+- b) 3 and 45
+- c) 3 and 48
+- d) 1 and 48
+why: Numerator: the number of $\beta$'s set to 0, $4 - 1 = 3$. Denominator: the full model's residual df, $50 - 4 - 1 = 45$.
+
+### num ★
+Reduced model: RSS = 500 on 47 df. Full model: RSS = 420 on 45 df. Compute the partial F statistic and its df.
+answer: $F = \frac{(500 - 420)/2}{420/45} = \frac{40}{9.33} \approx 4.29$ on 2 and 45 df (p ≈ 0.02, so reject at 5%).
+why: Drop in RSS per added predictor, divided by the full model's RSS per df.
+
+### mc A ★
+A study with n = 2000 reports an overall F p-value below 0.001 and $R^2 = 0.04$. Which is correct?
+- a) There is strong evidence of a linear association, but it explains little of the variation in y.
+- b) The results contradict each other.
+- c) The model predicts y accurately.
+- d) The linearity assumption must be violated.
+why: A small p-value means "probably not zero," not "large." With a big sample, weak relationships are easy to detect.
+
+### mc C
+An observation has a typical x but a very large y. If it's removed, what most likely happens?
+- a) The slope changes a lot and $\hat\sigma$ barely changes.
+- b) Both the slope and $\hat\sigma$ change a lot.
+- c) The slope barely changes, $\hat\sigma$ falls, and the slope's p-value gets smaller.
+- d) Nothing changes.
+why: A y outlier inflates $\hat\sigma$. Removing it shrinks the SE, so t moves away from 0.
+
+### mc D ★
+A leverage point has an x far from the rest but lies almost exactly on the line through the other points. If it's removed, what happens?
+- a) The slope changes a lot.
+- b) $\hat\sigma$ falls a lot.
+- c) The slope's standard error falls.
+- d) The slope barely changes, but its standard error gets larger.
+why: This point agrees with the trend, so it wasn't distorting the slope. It was adding spread in x, and $\text{se}(\hat\beta_1) = \sqrt{\hat\sigma^2/((n-1)S_x^2)}$ grows when $S_x^2$ shrinks.
+
+### mc B
+When is it justified to delete an outlier?
+- a) When deleting it raises $R^2$.
+- b) When the value is impossible or clearly a recording mistake.
+- c) When deleting it makes the slope significant.
+- d) When its residual is the largest in the data.
+why: Otherwise, keep it and compare the fits with and without it.
+
+### mc C
+Two predictors each have a VIF of 12. Which statement is correct?
+- a) The model can't be fit.
+- b) The estimates are biased.
+- c) The estimates are unbiased, but their standard errors are inflated.
+- d) The overall F test is invalid.
+why: Collinearity costs precision, not validity. Only **exact** collinearity stops the fit.
+
+### mc A
+The residuals fan out as the fitted values increase, with no curve. What can you still trust?
+- a) The estimated coefficients, but not the p-values or CIs.
+- b) The p-values and CIs, but not the coefficients.
+- c) Both.
+- d) Neither.
+why: Non-constant variance breaks inference only. A **curve** would break everything.
+
+### mc D
+The residual plot is U-shaped and $R^2 = 0.93$. Best response?
+- a) The fit is good, because $R^2$ is high.
+- b) The fit is good if the overall F test is significant.
+- c) The variance isn't constant, so transform y.
+- d) The linear model has the wrong shape, so transform x and/or y and check again.
+why: $R^2$ and F don't check shape. A U is a linearity problem, not a variance problem.
+
+### mc C
+Region has 4 levels. In y ~ age + region, how do you test whether region matters?
+- a) Look at the region row with the smallest p-value.
+- b) The overall F test.
+- c) A partial F test of 3 coefficients.
+- d) A partial F test of 4 coefficients.
+why: 4 levels → 3 indicators, all set to 0 in $H_0$. The overall F would also test age.
+
+### mc A ★
+In score ~ hours * tutor, what does the t test on the `tutor` row test?
+- a) Whether the groups differ at 0 hours
+- b) Whether tutoring matters at all
+- c) Whether the slopes differ between the groups
+- d) Whether the groups differ at the average number of hours
+why: With an interaction, $\beta_{tutor}$ is the difference in **intercepts**. (c) is the `hours:tutor` row; (b) needs a partial F test of both terms.
+
+### mc B
+A logistic model has null deviance 210 on 149 df and residual deviance 198 on 146 df. What is the test of all the slopes?
+- a) $\chi^2 = 198$ on 146 df
+- b) $\chi^2 = 12$ on 3 df
+- c) $F = 12$ on 3 and 146 df
+- d) $\chi^2 = 12$ on 146 df
+why: Null − residual deviance $= 12$, with df $= 149 - 146 = 3$ = the number of predictors (p ≈ 0.007).
+
+### mc D ★
+Which result is **impossible**?
+- a) Adding a predictor lowers adjusted $R^2$.
+- b) Adding a predictor changes the sign of another slope.
+- c) Two predictors are jointly significant but not individually.
+- d) Adding a predictor to a logistic model raises its deviance.
+why: The bigger model can always copy the smaller one, so the deviance (like RSS) can only fall or stay the same.
+
+### mc C
+Of 100 people with $\hat p \approx 0.30$, 52 had $Y = 1$. What does this show?
+- a) The model is calibrated.
+- b) The model's predictions are too high for this group.
+- c) The model's predictions are too low for this group.
+- d) The coefficients aren't significant.
+why: 30% predicted vs 52% observed. That gap is too big to be randomness with 100 people.
+
+### mc D ★
+We test $H_a: \beta_1 < 0$. The output shows Estimate = 0.6 and Pr(>|t|) = 0.08. What is the one-sided p-value?
+- a) 0.04
+- b) 0.08
+- c) 0.16
+- d) 0.96
+why: The estimate points **against** $H_a$, so the p-value is the large side: $1 - 0.08/2 = 0.96$.
+
+### mc B
+OLS residuals in time order come in long runs, and the partial autocorrelation is outside the dashed lines only at lag 1. What's the best next step?
+- a) Report the OLS confidence interval.
+- b) Fit GLS with AR(1) errors.
+- c) Delete the observations in the longest run.
+- d) Transform x.
+why: The errors are correlated, so OLS inference isn't valid. A cutoff after lag 1 points to AR(1).

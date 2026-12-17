@@ -10,6 +10,7 @@ Typed lecture notes, explained R code, and homework guides for STAT UN2103 (Colu
 - **R examples (R1–R6):** every class notebook split into boxes. Each box has the code with its output and plots on the left, and "What this does" plus an explanation on the right. A yellow edge marks the boxes most likely to matter on an exam.
 - **Homework (HW1–HW10):** each problem with an approach, the notes and R examples to use, and R starter code.
 - **Practice exams (PE1, PE2) and Exam 1:** worked answer keys with the reasoning and the trap behind each question.
+- **Harder practice (PE3):** a "which test to use" cheat sheet and seven original Section 3-style problems with made-up data.
 - **Study guide:** all the "Remember for the test" points on one page.
 - **Formula sheet:** every formula box from the notes.
 
