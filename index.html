@@ -135,6 +135,8 @@ section.block{display:flex;flex-direction:column;gap:12px}
 .quiz .tf li:not(.shown) b.t,.quiz .tf li:not(.shown) b.f{color:transparent;background:var(--code-bg)}
 .quiz .tf li:not(.shown) em{visibility:hidden}
 .tf-btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer}
+.ans-hidden .chunk:not(.show) .chunk-note,.ans-hidden .chunk:not(.show) .concept{display:none}
+.ans-hidden .chunk:not(.show){cursor:pointer}.ans-hidden .chunk:not(.show) .chunk-q::after{content:'Tap to show the answer';display:block;margin-top:10px;font-size:13px;font-weight:600;color:var(--accent)}
 .tf-btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 .tf li i{color:var(--muted);font-size:12px;font-style:normal;font-family:var(--mono)}
 .qbar{display:grid;gap:12px}
@@ -440,7 +442,7 @@ function chunkHTML(e, b, isHW){
 function sectionsHTML(e, isHW){
   const n = e.sections.reduce((a,s) => a + s.boxes.length, 0);
   return `<section class="block"><div class="block-h"><h3>${isHW ? 'Problems' : 'Code'}<span class="count">${n} ${isHW ? 'problems' : 'boxes'}</span></h3>
-    <span class="related">Yellow edge = <span class="star">Exam</span> likely to matter on a test</span></div>
+    ${e.type === 'prac' ? '<button class="tf-btn" type="button" id="prac-hide" aria-pressed="false">Quiz me: hide answers</button>' : ''}<span class="related">Yellow edge = <span class="star">Exam</span> likely to matter on a test</span></div>
     ${e.sections.map(s => `${s.title ? `<h4 class="sec-h">${esc(s.title)}</h4>` : ''}<div class="chunks">${s.boxes.map(b => chunkHTML(e, b, isHW)).join('')}</div>`).join('')}
   </section>`;
 }
@@ -513,7 +515,7 @@ function formulasHTML(){
       <div class="prose tfwrap" style="max-width:none">${TF.html}</div></section>` : '';
   return `<header class="head"><div class="eyebrow"><span class="tc-lec">All lectures</span></div><h2>Formula sheet</h2>
     <p class="lede">Fill-in-the-blank interpretation templates, true/false traps, then every formula box from the typed notes, grouped by lecture.</p>
-    <div class="toc"><a href="#formulas" data-jump="templates">Interpretation templates</a><a href="#formulas" data-jump="truefalse">True/false traps</a><a href="#formulas" data-jump="formulas-list">Formulas by lecture</a></div></header>` + tpl + tf +
+    <div class="toc"><a href="#PE3">Which test to use (cheat sheet)</a><a href="#formulas" data-jump="templates">Interpretation templates</a><a href="#formulas" data-jump="truefalse">True/false traps</a><a href="#formulas" data-jump="formulas-list">Formulas by lecture</a></div></header>` + tpl + tf +
   `<div id="formulas-list"></div>` +
   S.notes.map(l => {
     const fs = S.formulas.filter(f => f.lec === l.id);
@@ -553,8 +555,8 @@ function quizHTML(){
   const topics = [...new Set((S.quiz || []).map(q => q.topic))];
   const st = quizStats(); const list = quizList();
   const chip = (attr, val, cur, label) => `<button type="button" class="chip" data-${attr}="${val}" aria-pressed="${cur === val}">${label}</button>`;
-  return `<header class="head"><div class="eyebrow"><span class="tc-lec">Practice exams · PE1 · 1B · 1C · Exam 1 · Logistic regression · PE2</span></div><h2>Quiz</h2>
-    <p class="lede">${(S.quiz||[]).length} questions: true/false from the practice exams (PE1, 1B and 1C) and the real Exam 1, plus logistic regression practice (L19–L20) written from the lectures and the Exam 2 practice questions (PE2). Tap an answer to see why. ★ marks the harder ones. Your progress is saved on this device.</p></header>
+  return `<header class="head"><div class="eyebrow"><span class="tc-lec">Practice exams · PE1 · 1B · 1C · Exam 1 · Logistic regression · PE2 · Drills</span></div><h2>Quiz</h2>
+    <p class="lede">${(S.quiz||[]).length} questions: true/false from the practice exams (PE1, 1B and 1C) and the real Exam 1, plus logistic regression practice (L19–L20) written from the lectures, the Exam 2 practice questions (PE2), and drills on model fit, tests and outliers. Tap an answer to see why. ★ marks the harder ones. Your progress is saved on this device.</p></header>
     <section class="block qbar">
       <div class="q-score"><div><b>${st.r}</b> correct of <b>${st.a}</b> answered${st.a ? ` · ${Math.round(100 * st.r / st.a)}%` : ''}</div><div class="q-meter"><span style="width:${st.n ? 100 * st.a / st.n : 0}%"></span></div><div class="q-sub">${st.a} of ${st.n} done</div></div>
       <label class="q-sel">Topic <select id="qTopic"><option value="all">All topics</option>${topics.map(t => `<option value="${esc(t)}"${qTopic === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
@@ -625,6 +627,11 @@ document.addEventListener('click', async ev => {
 });
 document.addEventListener('click', ev => { const j = ev.target.closest('[data-jump]'); if (!j) return; ev.preventDefault(); const t = document.getElementById(j.dataset.jump); if (t) t.scrollIntoView({block:'start'}); });
 document.addEventListener('click', ev => {
+  const ph = ev.target.closest('#prac-hide');
+  if (ph){ const sec = ph.closest('.block'), on = sec.classList.toggle('ans-hidden'); sec.querySelectorAll('.chunk.show').forEach(c => c.classList.remove('show'));
+    ph.setAttribute('aria-pressed', on); ph.textContent = on ? 'Show all answers' : 'Quiz me: hide answers'; return; }
+  const hc = ev.target.closest('.ans-hidden .chunk:not(.show)');
+  if (hc && !ev.target.closest('a,button')){ hc.classList.add('show'); return; }
   const btn = ev.target.closest('#tf-quiz');
   if (btn) { const sec = document.getElementById('truefalse'); const on = !sec.classList.contains('quiz');
     sec.classList.toggle('quiz', on); sec.querySelectorAll('.tf li.shown').forEach(li => li.classList.remove('shown'));
