@@ -510,7 +510,7 @@ function formulasHTML(){
       <nav class="toc" aria-label="Template sections">${T.toc.map(t => `<a href="#formulas" data-jump="${t.id}">${t.t}</a>`).join('')}</nav>
       <div class="prose tpl" style="max-width:none">${T.html}</div></section>` : '';
   const TF = S.truefalse;
-  const tf = TF ? `<section class="block" id="truefalse"><div class="block-h"><h3>True/false traps<span class="count">from the practice exam and beyond</span></h3><button class="tf-btn" type="button" id="tf-quiz" aria-pressed="false">Quiz me: hide answers</button></div>
+  const tf = TF ? `<section class="block" id="truefalse"><div class="block-h"><h3>True/false traps<span class="count">common wordings</span></h3><button class="tf-btn" type="button" id="tf-quiz" aria-pressed="false">Quiz me: hide answers</button></div>
       <nav class="toc" aria-label="True/false sections">${TF.toc.map(t => `<a href="#formulas" data-jump="${t.id}">${t.t}</a>`).join('')}</nav>
       <div class="prose tfwrap" style="max-width:none">${TF.html}</div></section>` : '';
   return `<header class="head"><div class="eyebrow"><span class="tc-lec">All lectures</span></div><h2>Formula sheet</h2>
@@ -555,8 +555,8 @@ function quizHTML(){
   const topics = [...new Set((S.quiz || []).map(q => q.topic))];
   const st = quizStats(); const list = quizList();
   const chip = (attr, val, cur, label) => `<button type="button" class="chip" data-${attr}="${val}" aria-pressed="${cur === val}">${label}</button>`;
-  return `<header class="head"><div class="eyebrow"><span class="tc-lec">Practice exams · PE1 · 1B · 1C · Exam 1 · Logistic regression · PE2 · Drills</span></div><h2>Quiz</h2>
-    <p class="lede">${(S.quiz||[]).length} questions: true/false from the practice exams (PE1, 1B and 1C) and the real Exam 1, plus logistic regression practice (L19–L20) written from the lectures, the Exam 2 practice questions (PE2), and drills on model fit, tests and outliers. Tap an answer to see why. ★ marks the harder ones. Your progress is saved on this device.</p></header>
+  return `<header class="head"><div class="eyebrow"><span class="tc-lec">Logistic regression · Drills</span></div><h2>Quiz</h2>
+    <p class="lede">${(S.quiz||[]).length} questions: logistic regression practice (L19–L20) written from the lectures, and drills on model fit, tests and outliers. Tap an answer to see why. ★ marks the harder ones. Your progress is saved on this device.</p></header>
     <section class="block qbar">
       <div class="q-score"><div><b>${st.r}</b> correct of <b>${st.a}</b> answered${st.a ? ` · ${Math.round(100 * st.r / st.a)}%` : ''}</div><div class="q-meter"><span style="width:${st.n ? 100 * st.a / st.n : 0}%"></span></div><div class="q-sub">${st.a} of ${st.n} done</div></div>
       <label class="q-sel">Topic <select id="qTopic"><option value="all">All topics</option>${topics.map(t => `<option value="${esc(t)}"${qTopic === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
